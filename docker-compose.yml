@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: aiprep-mysql
+    ports:
+      - "3306:3306"
+    environment:
+      - MYSQL_DATABASE=aiprep
+      - MYSQL_ROOT_PASSWORD=root
+      - MYSQL_USER=aiprep
+      - MYSQL_PASSWORD=aiprep
+    volumes:
+      - mysql-db-data:/var/lib/mysql
+    restart: unless-stopped
+
+volumes:
+  mysql-db-data:
